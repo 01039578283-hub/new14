@@ -1,0 +1,111 @@
+{
+  "types": {
+    "home": 1,
+    "hub": 8,
+    "과목별학원-detail": 10,
+    "enrollment": 3710,
+    "지점안내-detail": 16,
+    "branch": 193,
+    "study-checklist": 742,
+    "학습가이드-detail": 60,
+    "선생님찾기-detail": 205,
+    "교육정보-detail": 60,
+    "학습커리큘럼-detail": 88
+  },
+  "bodyPages": 4837,
+  "newLinks": 9667,
+  "teacherUnmatched": [
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EB%8B%A4%EC%82%B0%EC%A0%90%28W%2B%29/",
+      "center": "다산점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EB%8C%80%EA%B5%AC%EC%97%AD%EC%A0%902%ED%98%B8%EA%B4%80/",
+      "center": "대구역점2호관",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EB%91%94%EC%82%B0%EC%A0%90%28W%2B%29/",
+      "center": "둔산점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EB%AA%A9%EA%B0%90%EC%A0%90%28%EB%AA%A8%EB%91%90%29/",
+      "center": "목감점(모두)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EB%B3%84%EB%82%B4%EC%A4%91%EC%95%99%EC%A0%90%28%EB%AA%A8%EB%91%90%29/",
+      "center": "별내중앙점(모두)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%84%9D%EC%82%AC2%ED%98%B8%EC%A0%90/",
+      "center": "석사2호점",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%86%A1%EB%8F%84%EC%A0%90%28W%2B%29/",
+      "center": "송도점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%88%98%EC%A7%80%EC%A0%90%28W%2B%29/",
+      "center": "수지점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%88%98%EC%A7%80%EC%A0%90%28%EA%B8%80%EB%A1%9C%EB%A6%AC%EB%93%9C%29/",
+      "center": "수지점(글로리드)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%9A%A9%EC%9D%B8%EB%B0%B1%ED%98%84%EC%A0%90%28%EB%AA%A8%EB%91%90%29/",
+      "center": "용인백현점(모두)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%9D%80%ED%8F%89%EC%A0%90%28W%2B%29/",
+      "center": "은평점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%9D%80%ED%8F%89%EC%A0%90%28%EA%B8%80%EB%A1%9C%EB%A6%AC%EB%93%9C%29/",
+      "center": "은평점(글로리드)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%A3%BC%EC%97%BD2%ED%98%B8%EC%A0%90/",
+      "center": "주엽2호점",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%A4%91%EB%8F%99%EC%A0%90%28W%2B%29/",
+      "center": "중동점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%EC%A7%84%EC%B2%9C%EC%A0%90%28%EB%AA%A8%EB%91%90%29/",
+      "center": "진천점(모두)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%ED%83%95%EC%A0%95%EC%A0%90%28%EB%AA%A8%EB%91%90%29/",
+      "center": "탕정점(모두)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%ED%99%94%EC%A0%95%EC%A0%90%28W%2B%29/",
+      "center": "화정점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    },
+    {
+      "page": "https://xn--3e0bz50b1zcyxat54c.com/%EC%84%A0%EC%83%9D%EB%8B%98%EC%B0%BE%EA%B8%B0/%ED%9B%84%EA%B3%A1%EC%A0%90%28W%2B%29/",
+      "center": "후곡점(W+)",
+      "reason": "일치하는 실제 지점명이 없어 다른 지점으로 연결하지 않음"
+    }
+  ],
+  "guideLevels": [],
+  "input": "verified production build e1fa1e256cb656c5a7d54740ccdc1265da98bf21"
+}

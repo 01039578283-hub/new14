@@ -130,8 +130,35 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/assets/centers/verified-photos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/kem-branches/photos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/seo-geo-20261021.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
-  "buildCommand": "node kakao-directions-build.mjs",
+  "buildCommand": "node seo-geo-build.mjs",
   "outputDirectory": ".public-release"
 }

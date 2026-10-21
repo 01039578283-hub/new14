@@ -10600,7 +10600,8 @@
     "assets/kakao-maps/1791973178628.htm": "feae120d7c5c229b53c1ed28a1e1013ef4ac87098920635804c4c6b26a598d24",
     "assets/kakao-traffic/1791973178628.json": "1490021e1f09371d9fabf91cb79a27c5129586557546b1c2a5ebb75e65e28926",
     "assets/kakao-maps/1791973847209.htm": "00888d5c753747dd8f7d1364ac9775228c191f8ad912f7d195fa5f1a59779bcc",
-    "assets/kakao-traffic/1791973847209.json": "9fd028c97c225fa65a07e301f2fbeb50fd61c20c2f31e2b941c3963e78ae32b6"
+    "assets/kakao-traffic/1791973847209.json": "9fd028c97c225fa65a07e301f2fbeb50fd61c20c2f31e2b941c3963e78ae32b6",
+    "assets/seo-geo-20261021.css": "b111de246647a1c10e45375aeb53bd1f866d6cde79b5ce5a2bb3b46c1788eb8b"
   },
   "textSha256": {
     "404.html": "03c6b0e239615bf5d52a8398c8bada7a4ae933f1f164b46bce68b61ef9047f15",
@@ -16169,7 +16170,8 @@
     "assets/kakao-maps/1791973178628.htm": "9cfa5ce8fed7775f8f8f00117c04f91a2066051018e8efdbf7270682c60c93fa",
     "assets/kakao-traffic/1791973178628.json": "c2bf0cdb0b1a877ccbb522f953f63e63fbd21c55c1a71e4729ab705d4d688bd3",
     "assets/kakao-maps/1791973847209.htm": "99ff80b589bc9524758e2e208d259ddaedf881084516ae719c39e19257ef80ac",
-    "assets/kakao-traffic/1791973847209.json": "e7c915224a721617cd74de7939ca36cbdd45f981b72c55217f1bf4112d264df4"
+    "assets/kakao-traffic/1791973847209.json": "e7c915224a721617cd74de7939ca36cbdd45f981b72c55217f1bf4112d264df4",
+    "assets/seo-geo-20261021.css": "b111de246647a1c10e45375aeb53bd1f866d6cde79b5ce5a2bb3b46c1788eb8b"
   },
   "reviewedUpdate": {
     "date": "2026-10-10",
@@ -17841,9 +17843,9 @@
     "release-public-build.mjs": "224c60a31f17278b04c9f39bf3ecfa36ce05d8bbbc543784e0f8d9bc8896680c",
     "wawa-analytics-build.mjs": "094e86ff71fc31675d12dcdf73f5bb9c87efcc4972843188e32092a1507b948d",
     "seo-descriptions.mjs": "23ab1a28da947f9ff3baeea6b032be94a842863d87295324071e1a32c8280fac",
-    "release-public-verify.mjs": "5499880661cd5fb917e3f9b141aded430bd76d85079481cd5707326a219a6b50",
+    "release-public-verify.mjs": "a26e18284294d7a8bffb6cca70d057020f403514ee3fc310007dbed7fe2ee177",
     "seo-descriptions.json": "5581c463f8093136e5f98f7db2359b35c4101e0d3877e4c804a4118741eb7059",
-    "vercel.json": "edfc768ae933f9b5dbd9b0e933b658ee73e3f893f865ec3ee2332356bb75aa21",
+    "vercel.json": "d4aab19054bee443121939f871020358e992c59e266ff486dcd4345fb1fc8cd1",
     "image-order-build.mjs": "363d065d92189ad97b9d836d1e4d51c33d89237e080ce727dba7ff39c2addf3e",
     "image-order-review.json": "a8abaacc239cfea21fd8c9e512c1fd6d50d5ad99cffb0ebcbb30552e24a9671d",
     "crawler-content-build.mjs": "760af2045109db9579ea8db8d940ae7c11d843b4d7beda71c5d1e4cd5f3cd0ed",
@@ -17854,11 +17856,13 @@
     "representative-photos-review.json": "29c31e44ce24c9d9b355a1b61602e3b6cc8a014f238683a15f0c5b7446e9b609",
     "content-quality-build.mjs": "67dfc8c60d21cb9c8991ec50455881825c2351abffb4990ff20000162c39713c",
     "content-quality-review.json": "4239cd094fe1d69db72d6037d60b2e929ecd71487841dc344c60b4614b8dd293",
-    "release-inputs.mjs": "50ba2797ad0c4e76f7d275e697648d3df19530bb447fa1441144c303c7618199",
+    "release-inputs.mjs": "f5906da51dba2e909e30480feae3c373b77328bd54acd0fe3e280e53327fa429",
     "kakao-directions-build.mjs": "4195856ed4b096174f13b77eabc15285f5dc234f552f995d5649c7f3b14b3db7",
-    "kakao-directions-review.json": "4bd64e8a824b07cd547584c71f4ca48f3c596d612b96d97a0a498e9583591e80"
+    "kakao-directions-review.json": "4bd64e8a824b07cd547584c71f4ca48f3c596d612b96d97a0a498e9583591e80",
+    "seo-geo-build.mjs": "2b64f3f5742c9297bcf667c0fba5596fededcb46ef86cf2b41da0166c2b21319",
+    "seo-geo-review.json": "c79a44bcec45c2f068d42b82416cd288f170ffa4bc70e93a340dbd597a023cca"
   },
-  "reviewedVercelConfigSha256": "748fcc289159e68c29e2aadbc6ae0574dfc1529d5d5e83a6131419bf90c9a53a",
+  "reviewedVercelConfigSha256": "ae2be48dea836dd3908a1e43b25423c59b30e8009220e53de761880a0d421266",
   "previousReviewedUpdate": {
     "date": "2026-10-09",
     "scope": "Verified branch photos remain in existing lower galleries or are appended at end of main. Pin matching og/twitter/page images; remove only confirmed hidden representatives; hold unmatched branches untouched. Preserve content, paths, maps, remaining photos, favicon and hubs.",
@@ -20204,5 +20208,11 @@
     "scope": "Add practical consultation and learning records; consolidate exact repeated paragraphs and repeated same-destination curriculum links; preserve all existing URLs, page metadata identities, original manuscripts and image positions.",
     "review": "content-quality-review.json",
     "transformedPages": 4918
+  },
+  "reviewedSeoGeoUpdate": {
+    "date": "2026-10-21",
+    "sourceCommit": "e1fa1e256cb656c5a7d54740ccdc1265da98bf21",
+    "canonicalPages": 5093,
+    "sourceBodyAndMediaPreserved": true
   }
 }

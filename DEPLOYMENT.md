@@ -20,8 +20,8 @@ node tools/release/install-pre-push.mjs
 ```sh
 node release-preflight.mjs --review-input vercel.json
 node release-preflight.mjs
-node --test tests/release-preflight.test.mjs tests/kakao-directions.test.mjs
-node kakao-directions-build.mjs
+node --test tests/release-preflight.test.mjs tests/kakao-directions.test.mjs tests/seo-geo.test.mjs
+node seo-geo-build.mjs
 ```
 
 3. 변경 파일과 `release-public-manifest.json`을 함께 커밋합니다. 기존 URL·본문·이미지에 의도하지 않은 변경이 없는지도 검토합니다.
@@ -47,3 +47,11 @@ git push origin HEAD:main
 Vercel의 `READY`, 운영 도메인의 배포 연결, GitHub 커밋 SHA 일치, 실제 공개 HTML·이미지 응답을 따로 확인합니다. 미리보기 실패·취소와 운영 배포 실패를 구분합니다. 홈페이지 내용이 바뀌지 않은 배포 검사 수정이라면 이전 공개 산출물과의 동일성도 검사합니다.
 
 참고: [Git pre-push 문서](https://git-scm.com/docs/githooks#_pre_push), [Vercel GitHub 배포](https://vercel.com/docs/git/vercel-for-github).
+
+## 2026-10-21 SEO/GEO 검토
+
+최종 진입점은 `seo-geo-build.mjs`입니다. 기존 카카오맵·본문·사진 빌드를 먼저 실행한 뒤, `seo-geo-review.json`에 고정된 페이지별 기준 해시와 삽입 위치만 적용합니다. 준비 도구는 이미 개선된 출력으로 검토 목록을 재생성하지 못하도록 차단합니다. 기존 URL·제목·설명·대표사진·본문·지도·지점의 실제 등록 정보는 유지합니다.
+
+모든 지점 사진은 원래 파일과 URL을 유지합니다. 파일명이 고정된 콘텐츠 해시인 두 사진 폴더와 날짜가 명시된 새 CSS에만 장기 캐시를 적용합니다. 이후 파일 내용을 바꿀 때는 새 파일명을 사용해야 합니다. 일반 HTML·지도·교통정보·이름이 고정된 기존 CSS/JS에는 새 장기 캐시를 적용하지 않습니다.
+
+기술 검증·운영 배포와 네이버의 재수집·색인·검색 순위·AI 인용 결과는 별도로 보고합니다. 과거 URL의 반복적인 수집 요청이나 전체 URL의 IndexNow 재전송은 배포 절차에 포함하지 않습니다.
