@@ -17845,7 +17845,7 @@
     "seo-descriptions.mjs": "23ab1a28da947f9ff3baeea6b032be94a842863d87295324071e1a32c8280fac",
     "release-public-verify.mjs": "a26e18284294d7a8bffb6cca70d057020f403514ee3fc310007dbed7fe2ee177",
     "seo-descriptions.json": "5581c463f8093136e5f98f7db2359b35c4101e0d3877e4c804a4118741eb7059",
-    "vercel.json": "d4aab19054bee443121939f871020358e992c59e266ff486dcd4345fb1fc8cd1",
+    "vercel.json": "a668023e92586e14eba0d16b1d62293fa545d446b2f9bc1098547a417946398d",
     "image-order-build.mjs": "363d065d92189ad97b9d836d1e4d51c33d89237e080ce727dba7ff39c2addf3e",
     "image-order-review.json": "a8abaacc239cfea21fd8c9e512c1fd6d50d5ad99cffb0ebcbb30552e24a9671d",
     "crawler-content-build.mjs": "760af2045109db9579ea8db8d940ae7c11d843b4d7beda71c5d1e4cd5f3cd0ed",
@@ -17862,7 +17862,7 @@
     "seo-geo-build.mjs": "2b64f3f5742c9297bcf667c0fba5596fededcb46ef86cf2b41da0166c2b21319",
     "seo-geo-review.json": "c79a44bcec45c2f068d42b82416cd288f170ffa4bc70e93a340dbd597a023cca"
   },
-  "reviewedVercelConfigSha256": "ae2be48dea836dd3908a1e43b25423c59b30e8009220e53de761880a0d421266",
+  "reviewedVercelConfigSha256": "fcaba13f0b805ac93e56c30f587d99f648d424e47a20b926df714a57453c4fac",
   "previousReviewedUpdate": {
     "date": "2026-10-09",
     "scope": "Verified branch photos remain in existing lower galleries or are appended at end of main. Pin matching og/twitter/page images; remove only confirmed hidden representatives; hold unmatched branches untouched. Preserve content, paths, maps, remaining photos, favicon and hubs.",

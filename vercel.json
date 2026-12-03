@@ -160,5 +160,6 @@
     }
   ],
   "buildCommand": "node seo-geo-build.mjs",
-  "outputDirectory": ".public-release"
+  "outputDirectory": ".public-release",
+  "git": {"deploymentEnabled": false}
 }
