@@ -190,6 +190,75 @@ def prepare(config, output, host, project):
     return controls, len(locations)
 
 
+def insert_school_guidance(original, guide):
+    fragment = guide["html"].encode("utf-8")
+    if original.count(b"</main>") != 1 or b'id="school-and-center-visit"' in original:
+        raise ValueError(f"Expected one unmodified main element in {guide['file']}")
+    if fragment.count(b"<section ") != 1 or fragment.count(b"</section>") != 1:
+        raise ValueError(f"Expected a single guide section in {guide['file']}")
+    if re.search(rb"<(?:script|iframe|img|h1)\b", fragment, re.I):
+        raise ValueError(f"Unexpected element in guide for {guide['file']}")
+    updated = original.replace(b"</main>", fragment + b"</main>", 1)
+    if updated.count(fragment) != 1 or updated.replace(fragment, b"", 1) != original:
+        raise ValueError(f"The guide changed existing HTML in {guide['file']}")
+    return updated
+
+
+def apply_school_guidance(output, host):
+    from html import unescape
+    from xml.sax.saxutils import escape
+
+    entries = json.loads(Path(__file__).with_name("school-guidance.json").read_text(encoding="utf-8"))
+    sitemap = {urlsplit(node.text).path for node in ElementTree.parse(output / "sitemap.xml").findall("{*}url/{*}loc")}
+    routes = {unquote(urlsplit(guide["url"]).path): guide for guide in entries}
+    if len(routes) != 2 or not routes.keys() <= {unquote(path) for path in sitemap}:
+        raise ValueError("Both school guide pages must be existing sitemap entries.")
+
+    validated = {}
+    for route, guide in routes.items():
+        target = PurePosixPath(guide["file"])
+        parsed = urlsplit(guide["url"])
+        expected = route.strip("/") + "/index.html"
+        links = re.findall(r'<a href="([^"]+)"', guide["html"])
+        if target.as_posix() != expected or target.is_absolute() or ".." in target.parts or parsed.hostname != host:
+            raise ValueError(f"Unexpected guide target {target}")
+        if len(links) != 1 or unquote(links[0]) not in set(routes) - {route}:
+            raise ValueError(f"Missing reciprocal school guide link for {target}")
+        page = output.joinpath(*target.parts)
+        updated = insert_school_guidance(page.read_bytes(), guide)
+        if len(updated) > 25 * 1024 * 1024:
+            raise ValueError(f"Guide exceeds the Pages size limit for {target}")
+        validated[page] = updated
+
+    rss = output / "rss.xml"
+    if rss.is_file():
+        source = rss.read_bytes().decode("utf-8")
+        root = ElementTree.fromstring(source)
+        def add_summary(match):
+            item = match.group()
+            link = re.search(r"<link>(.*?)</link>", item, re.S)
+            desc = re.search(r"<description>(.*?)</description>", item, re.S)
+            guide = routes.get(unquote(urlsplit(unescape(link[1])).path)) if link else None
+            if not guide or not desc or len(desc[1]) <= 800 or "<![CDATA[" in desc[1]:
+                return item
+            text = unescape(re.sub("<[^>]+>", " ", guide["html"]))
+            summary = " ".join(text.split())
+            return item.replace("</description>", "\n\n" + escape(summary) + "</description>", 1)
+
+        updated = re.sub(r"<item(?:\s[^>]*)?>.*?</item>", add_summary, source, flags=re.S)
+        if updated != source:
+            next_feed = ElementTree.fromstring(updated)
+            for tag in ("link", "guid", "title", "pubDate"):
+                if [n.text for n in root.findall(f".//item/{tag}")] != [n.text for n in next_feed.findall(f".//item/{tag}")]:
+                    raise ValueError(f"The school guide changed RSS {tag} values.")
+            validated[rss] = updated.encode("utf-8")
+
+    for path, content in validated.items():
+        path.write_bytes(content)
+    print(f"Verified school guidance for {len(routes)} existing URLs.")
+
+
+
 def main():
     host, project = sys.argv[1:3]
     config = json.loads(Path("vercel.json").read_text(encoding="utf-8-sig"))
@@ -200,6 +269,7 @@ def main():
     assets = [file for file in output.rglob("*") if file.is_file()]
     if len(assets) > 20_000 or any(file.stat().st_size > 25 * 1024 * 1024 for file in assets):
         raise ValueError("The release exceeds the Cloudflare Pages Free size limits.")
+    apply_school_guidance(output, host)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
