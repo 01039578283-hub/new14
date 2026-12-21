@@ -1,0 +1,20 @@
+name: Verify study guides without publishing
+on:
+  push:
+    branches: [codex/gsc-recovery-20261221-174564]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: node seo-geo-build.mjs
+      - run: python3 .github/cloudflare-pages/prepare-release.py xn--3e0bz50b1zcyxat54c.com wawa-new14
+      - run: python3 .github/cloudflare-pages/release_audit.py
