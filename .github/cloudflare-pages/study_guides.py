@@ -91,13 +91,15 @@ def enrich(html, route, item, date):
     if route.startswith('/지점안내/'):
         # Retain existing photos and directions in their original position.
         pos = revised.index('</main>', start)
-    elif route.startswith(('/과목별학원/', '/학습가이드/')) and '<section class="directory-hero"' in revised[start:]:
+    elif route.startswith('/과목별학원/') and '<section class="directory-hero"' in revised[start:]:
         pos = revised.index('</section>',start)+len('</section>')
     elif route == '/학습가이드/':
         pos = revised.index('</section>',start)+len('</section>')
     else:
         pos = revised.index('</header>',start)+len('</header>')
     revised = revised[:pos]+note(item, anchors)+revised[pos:]
+    if route == '/학습가이드/시험범위정리/':
+        revised = revised.replace('원안내 확인하기', '학교 안내 원문 확인하기')
     for pattern in (r'<(?:img|picture|source|iframe|form|input|select|button)\b[^>]*>', r'<link\b[^>]*canonical[^>]*>'):
         require(re.findall(pattern, html, re.I) == re.findall(pattern, revised, re.I), "Preservation: "+route)
     require(revised.count('id="study-question"') == 1 and len(re.findall(r'<h1\b', revised)) == 1, route)
@@ -133,7 +135,45 @@ def publish_guides(output, host):
         return updated
     result = re.sub(r'<url>\s*<loc>([^<]+)</loc>.*?</url>', update, xml, flags=re.S)
     require(seen == set(pages) and [n.text for n in ET.fromstring(result).findall('{*}url/{*}loc')] == locs, "Sitemap mismatch")
+    refresh_feed(output / 'rss.xml', pages)
     for file, content in files.items():
         file.write_bytes(content.encode())
     sitemap.write_bytes(result.encode())
     print(f'Checked {len(locs)} URLs and enhanced {len(files)} existing study and local pages.')
+
+
+
+def refresh_feed(feed, pages):
+    """Keep existing RSS item order, permanent links, GUIDs and publication dates."""
+    if not feed.is_file():
+        return
+    xml = feed.read_bytes().decode()
+    before = ET.fromstring(xml)
+    def patch(match):
+        block = match[0]
+        link = re.search(r'<link>(.*?)</link>', block)
+        route = unquote(urlsplit(unescape(link[1])).path) if link else ''
+        item = pages.get(route)
+        if not item:
+            return block
+        if "title" in item:
+            title = item["title"]
+            if "<![CDATA[" not in block:
+                title = title.rsplit(' | ', 1)[0]
+            block = re.sub(r'<title>.*?</title>', lambda _: '<title>'+escape(title)+'</title>', block, count=1, flags=re.S)
+        if '<![CDATA[' in block and '</main>' in block:
+            if "title" in item:
+                block = re.sub('<h1>[^<]+</h1>', lambda _: '<h1>'+escape(item["title"].rsplit(' | ', 1)[0])+'</h1>', block, count=1)
+            if "description" in item:
+                block = re.sub(r'<description>.*?</description>', lambda _: '<description>'+escape(item["description"])+'</description>', block, count=1, flags=re.S)
+            block = block.replace('</main>', note(item, {})+'</main>', 1)
+        else:
+            block = block.replace('</description>', '\n\n'+escape(item['question']+' '+item['answer'])+'</description>', 1)
+        return block
+    updated = re.sub(r'<item(?:\s[^>]*)?>.*?</item>',patch,xml,flags=re.S)
+    after = ET.fromstring(updated)
+    for tag in ('link','guid','pubDate'):
+        require([x.text for x in before.findall('.//item/'+tag)] ==
+                [x.text for x in after.findall('.//item/'+tag)], 'RSS '+tag)
+    if updated != xml:
+        feed.write_bytes(updated.encode())
