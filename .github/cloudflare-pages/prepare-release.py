@@ -274,6 +274,8 @@ def main():
     publish_guides(output, host)
     from local_note import publish_local
     publish_local(output, host)
+    from local_facts import publish as publish_facts
+    publish_facts(output, host)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
