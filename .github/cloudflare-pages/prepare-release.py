@@ -272,6 +272,8 @@ def main():
     apply_school_guidance(output, host)
     from study_guides import publish_guides
     publish_guides(output, host)
+    from local_note import publish_local
+    publish_local(output, host)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
