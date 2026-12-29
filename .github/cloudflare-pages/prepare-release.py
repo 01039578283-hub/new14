@@ -280,6 +280,8 @@ def main():
     publish_choices(output)
     from grade_answer import publish as publish_grades
     publish_grades(output)
+    from decision_guide import publish as publish_decisions
+    publish_decisions(output)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
