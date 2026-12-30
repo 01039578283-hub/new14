@@ -282,6 +282,8 @@ def main():
     publish_grades(output)
     from decision_guide import publish as publish_decisions
     publish_decisions(output)
+    from local_questions import publish as publish_reading
+    publish_reading(output)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
